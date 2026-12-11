@@ -34,6 +34,30 @@ if (!result.allowed) {
 }
 ```
 
+## CLI
+
+`frisk-screen` includes a zero-dependency CLI for auditing local MCP configs or
+individual npm MCP packages without running `npm install`:
+
+```bash
+npx frisk-screen audit
+npx frisk-screen audit frisk-mcp@0.0.3
+npx frisk-screen audit --config ./mcp.json --json
+```
+
+It checks unpinned `npx` specifiers, install lifecycle scripts, OSV malware and
+vulnerability advisories, release age (<14 days), HTTP frameworks pulled into
+stdio servers, dependency tree size, and plaintext remote HTTP endpoints. Local
+config parsing reads environment variable names only, never values.
+
+You can also run x402 payment screening from the CLI:
+
+```bash
+npx frisk-screen screen 0x9a3f1b2c3d4e5f60718293a4b5c6d7e8f9a0bc12 \
+  --endpoint https://api.seller.x402/quote \
+  --amount 2.5 --asset USDC --max-per-call 5
+```
+
 ## Lite mode vs. hosted
 
 | | Lite (default) | Hosted (API key) |

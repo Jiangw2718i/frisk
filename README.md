@@ -31,6 +31,40 @@ if (!result.allowed) {
 }
 ```
 
+## Auditing MCP servers (CLI)
+
+`frisk-screen` also ships a zero-dependency CLI for auditing MCP servers before
+you run them, using the same `allow` / `review` / `block` model:
+
+```bash
+# Audit MCP servers configured on this machine
+npx frisk-screen audit
+
+# Audit a single npm MCP package before installing it
+npx frisk-screen audit @modelcontextprotocol/server-filesystem
+
+# Machine-readable output for CI, or offline static checks only
+npx frisk-screen audit --json
+npx frisk-screen audit --config ./mcp.json --offline
+```
+
+`audit` inspects npm registry metadata and OSV without running `npm install` or
+executing install scripts. It never reads or transmits environment variable
+values from local config files — only key names.
+
+What it checks:
+- **Unpinned specs**: `npx -y pkg` without an exact `@x.y.z` version pulls
+  whatever was published last.
+- **Install lifecycle scripts**: flags any package in the resolved tree that
+  declares `preinstall`, `install`, or `postinstall`.
+- **OSV advisories**: batch-queries OSV for `MAL-*` malware advisories (`block`)
+  and known vulnerabilities (`review`).
+- **Release age**: flags versions published under 14 days ago (configurable via
+  `--min-age`).
+- **Stdio bloat**: counts transitive packages and flags HTTP server frameworks
+  (`express`, `fastify`, `hono`, `koa`, etc.) pulled into a local stdio server.
+- **Plaintext remote URLs**: blocks non-localhost `http://` MCP endpoints.
+
 ## Surfaces
 
 | Surface        | Package                | Source                       |

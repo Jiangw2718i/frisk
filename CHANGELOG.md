@@ -9,6 +9,19 @@ Both SDKs (`frisk-screen` on npm and PyPI) are versioned together.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-11
+
+### Added
+
+- TypeScript: zero-dependency CLI (`npx frisk-screen audit` and
+  `npx frisk-screen screen`) and library API (`auditPackage`,
+  `auditConfigFile`, `auditLocalConfigs`) for auditing local MCP configs and
+  npm MCP packages without running `npm install`.
+- Checks unpinned `npx` specifiers, `preinstall`/`install`/`postinstall`
+  lifecycle scripts, OSV malware (`MAL-*`) and vulnerability advisories,
+  release age (<14 days), HTTP frameworks pulled into stdio servers,
+  transitive dependency tree size, and plaintext remote HTTP endpoints.
+
 ## frisk-mcp 0.0.3 - 2026-11-11
 
 - Bundles its dependencies into `dist/index.js` and declares none, so an
@@ -58,7 +71,8 @@ Both SDKs (`frisk-screen` on npm and PyPI) are versioned together.
   seed blocklist).
 - Hosted mode via API key for reputation history and live threat intelligence.
 
-[Unreleased]: https://github.com/Jiangw2718i/frisk/compare/mcp-v0.0.3-retry1...HEAD
+[Unreleased]: https://github.com/Jiangw2718i/frisk/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Jiangw2718i/frisk/releases/tag/v0.1.0
 [0.0.3]: https://github.com/Jiangw2718i/frisk/releases/tag/v0.0.3
 [0.0.2]: https://github.com/Jiangw2718i/frisk/releases/tag/v0.0.2
 [0.0.1]: https://github.com/Jiangw2718i/frisk/releases/tag/v0.0.1

@@ -1,6 +1,6 @@
 {
   "name": "frisk-screen",
-  "version": "0.0.3",
+  "version": "0.1.0",
   "description": "Pre-transaction risk screening for autonomous AI agents.",
   "type": "module",
   "exports": {
